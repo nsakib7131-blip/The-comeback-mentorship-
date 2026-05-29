@@ -1,0 +1,1230 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Comeback Mentorship</title>
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla&family=Hind+Siliguri:wght@300;400;500;600;700&family=Bebas+Neue&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0a0e1a; --bg2: #0f1628; --bg3: #141c35;
+  --card: #111827; --card2: #1a2340;
+  --accent: #f59e0b; --accent2: #fbbf24; --accent3: #d97706;
+  --blue: #3b82f6; --blue2: #60a5fa;
+  --green: #10b981; --red: #ef4444; --purple: #8b5cf6;
+  --text: #f1f5f9; --text2: #94a3b8; --text3: #64748b;
+  --border: #1e2d4a; --glow: rgba(245,158,11,0.15);
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family:'Hind Siliguri',sans-serif; background:var(--bg); color:var(--text); min-height:100vh; overflow-x:hidden; }
+body::before { content:''; position:fixed; inset:0; z-index:-1; background: radial-gradient(ellipse 80% 50% at 20% 10%, rgba(245,158,11,0.06) 0%, transparent 60%), radial-gradient(ellipse 60% 40% at 80% 80%, rgba(59,130,246,0.06) 0%, transparent 60%), var(--bg); }
+
+/* NAV */
+nav { position:sticky; top:0; z-index:100; background:rgba(10,14,26,0.92); backdrop-filter:blur(16px); border-bottom:1px solid var(--border); padding:0 1.5rem; display:flex; align-items:center; justify-content:space-between; height:64px; }
+.logo { display:flex; align-items:center; gap:10px; font-family:'Bebas Neue',sans-serif; font-size:1.5rem; letter-spacing:2px; color:var(--accent); text-decoration:none; cursor:pointer; }
+.logo-icon { width:38px; height:38px; background:linear-gradient(135deg,var(--accent),var(--accent3)); border-radius:10px; display:flex; align-items:center; justify-content:center; font-size:1.2rem; color:#000; font-weight:900; }
+.nav-links { display:flex; gap:4px; list-style:none; }
+.nav-links a { display:block; padding:6px 10px; color:var(--text2); text-decoration:none; border-radius:8px; font-size:.8rem; font-weight:500; transition:all .2s; }
+.nav-links a:hover, .nav-links a.active { background:var(--glow); color:var(--accent); }
+.nav-right { display:flex; align-items:center; gap:10px; }
+.btn-login { padding:8px 20px; background:linear-gradient(135deg,var(--accent),var(--accent3)); color:#000; border:none; border-radius:8px; font-size:.85rem; font-weight:700; cursor:pointer; font-family:'Hind Siliguri',sans-serif; transition:transform .2s,box-shadow .2s; }
+.btn-login:hover { transform:translateY(-1px); box-shadow:0 4px 16px rgba(245,158,11,.4); }
+.hamburger { display:none; flex-direction:column; gap:5px; cursor:pointer; }
+.hamburger span { display:block; width:24px; height:2px; background:var(--text2); border-radius:2px; }
+
+/* MOBILE MENU */
+.mobile-menu { display:none; position:fixed; inset:0; z-index:200; background:rgba(10,14,26,0.97); flex-direction:column; align-items:center; justify-content:center; gap:16px; overflow-y:auto; padding:2rem; }
+.mobile-menu.open { display:flex; }
+.mobile-menu a { font-size:1.1rem; color:var(--text); text-decoration:none; font-weight:600; }
+.mobile-menu a:hover { color:var(--accent); }
+.close-menu { position:absolute; top:20px; right:20px; font-size:2rem; cursor:pointer; color:var(--text2); background:none; border:none; }
+
+/* PAGES */
+.page { display:none; animation:fadeIn .3s ease; }
+.page.active { display:block; }
+@keyframes fadeIn { from{opacity:0;transform:translateY(8px)} to{opacity:1;transform:none} }
+
+/* HERO */
+.hero { min-height:calc(100vh - 64px); display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; padding:2rem; }
+.hero-badge { display:inline-flex; align-items:center; gap:8px; background:rgba(245,158,11,.12); border:1px solid rgba(245,158,11,.25); border-radius:50px; padding:6px 16px; font-size:.8rem; color:var(--accent); margin-bottom:1.5rem; animation:pulse 2s infinite; }
+@keyframes pulse { 0%,100%{box-shadow:0 0 0 0 rgba(245,158,11,.3)} 50%{box-shadow:0 0 0 8px rgba(245,158,11,0)} }
+.hero h1 { font-family:'Bebas Neue',sans-serif; font-size:clamp(2.8rem,8vw,6rem); line-height:.95; letter-spacing:2px; background:linear-gradient(135deg,#f59e0b 0%,#fbbf24 40%,#60a5fa 100%); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; margin-bottom:1rem; }
+.hero p { font-size:clamp(1rem,2vw,1.2rem); color:var(--text2); max-width:600px; margin:0 auto 2rem; line-height:1.7; }
+.hero-btns { display:flex; gap:12px; flex-wrap:wrap; justify-content:center; }
+.btn-primary { padding:14px 32px; background:linear-gradient(135deg,var(--accent),var(--accent3)); color:#000; border:none; border-radius:12px; font-size:1rem; font-weight:700; cursor:pointer; font-family:'Hind Siliguri',sans-serif; transition:transform .2s,box-shadow .2s; }
+.btn-primary:hover { transform:translateY(-2px); box-shadow:0 6px 24px rgba(245,158,11,.4); }
+.btn-secondary { padding:14px 32px; background:transparent; border:1px solid var(--border); color:var(--text); border-radius:12px; font-size:1rem; font-weight:600; cursor:pointer; font-family:'Hind Siliguri',sans-serif; transition:all .2s; }
+.btn-secondary:hover { border-color:var(--accent); color:var(--accent); }
+.hero-stats { display:flex; gap:40px; margin-top:4rem; flex-wrap:wrap; justify-content:center; }
+.stat-item { text-align:center; }
+.stat-num { font-family:'Bebas Neue',sans-serif; font-size:2.5rem; color:var(--accent); }
+.stat-label { font-size:.8rem; color:var(--text3); text-transform:uppercase; letter-spacing:1px; }
+
+/* SECTION */
+.section { padding:4rem 1.5rem; max-width:1200px; margin:0 auto; }
+.section-title { font-family:'Bebas Neue',sans-serif; font-size:2.2rem; letter-spacing:1px; color:var(--accent); margin-bottom:.5rem; }
+.section-sub { color:var(--text2); margin-bottom:2.5rem; font-size:.95rem; }
+
+/* CARDS */
+.cards-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:1rem; }
+.card { background:var(--card); border:1px solid var(--border); border-radius:16px; padding:1.5rem; transition:border-color .2s,transform .2s; }
+.card:hover { border-color:var(--accent); transform:translateY(-3px); }
+.card-icon { font-size:2rem; margin-bottom:.75rem; }
+.card h3 { font-size:1.05rem; font-weight:700; margin-bottom:.4rem; }
+.card p { font-size:.85rem; color:var(--text2); line-height:1.6; }
+
+/* MODAL */
+.modal-overlay { display:none; position:fixed; inset:0; z-index:300; background:rgba(0,0,0,.8); backdrop-filter:blur(8px); align-items:center; justify-content:center; }
+.modal-overlay.open { display:flex; }
+.modal { background:var(--card2); border:1px solid var(--border); border-radius:20px; padding:2.5rem; width:100%; max-width:420px; position:relative; animation:modalIn .3s ease; max-height:90vh; overflow-y:auto; }
+@keyframes modalIn { from{opacity:0;transform:scale(.9)} to{opacity:1;transform:scale(1)} }
+.modal h2 { font-family:'Bebas Neue',sans-serif; font-size:1.8rem; color:var(--accent); margin-bottom:1.5rem; letter-spacing:1px; }
+.modal-close { position:absolute; top:16px; right:16px; background:none; border:none; color:var(--text2); font-size:1.5rem; cursor:pointer; }
+
+/* FORMS */
+.form-group { margin-bottom:1.2rem; }
+.form-group label { display:block; font-size:.85rem; color:var(--text2); margin-bottom:.4rem; font-weight:500; }
+.form-group input, .form-group select, .form-group textarea,
+input.fi, select.fi, textarea.fi {
+  width:100%; padding:10px 14px; background:var(--bg3); border:1px solid var(--border); border-radius:10px; color:var(--text); font-family:'Hind Siliguri',sans-serif; font-size:.95rem; transition:border-color .2s; outline:none;
+}
+.form-group input:focus, .form-group select:focus, .form-group textarea:focus { border-color:var(--accent); }
+.form-group select option { background:var(--bg3); }
+.form-row { display:grid; grid-template-columns:repeat(auto-fill,minmax(200px,1fr)); gap:1rem; }
+
+/* STAT CARDS */
+.stats-row { display:grid; grid-template-columns:repeat(auto-fill,minmax(160px,1fr)); gap:1rem; margin-bottom:2rem; }
+.stat-card { background:var(--card2); border:1px solid var(--border); border-radius:16px; padding:1.2rem; text-align:center; }
+.stat-card .num { font-family:'Bebas Neue',sans-serif; font-size:2.2rem; color:var(--accent); }
+.stat-card .lbl { font-size:.75rem; color:var(--text3); text-transform:uppercase; letter-spacing:.8px; }
+
+/* TAGS */
+.tag { display:inline-block; padding:3px 10px; border-radius:50px; font-size:.73rem; font-weight:600; }
+.tag-green { background:rgba(16,185,129,.15); color:var(--green); }
+.tag-blue { background:rgba(59,130,246,.15); color:var(--blue2); }
+.tag-amber { background:rgba(245,158,11,.15); color:var(--accent); }
+.tag-red { background:rgba(239,68,68,.15); color:var(--red); }
+.tag-purple { background:rgba(139,92,246,.15); color:var(--purple); }
+
+/* TABLE */
+.data-table { width:100%; border-collapse:collapse; }
+.data-table th, .data-table td { padding:10px 14px; text-align:left; border-bottom:1px solid var(--border); font-size:.88rem; }
+.data-table th { color:var(--text3); font-weight:600; text-transform:uppercase; font-size:.75rem; letter-spacing:.8px; }
+.data-table tr:hover td { background:rgba(245,158,11,.04); }
+
+/* TRACKER */
+.session-form { background:var(--card2); border:1px solid var(--border); border-radius:16px; padding:1.5rem; margin-bottom:2rem; }
+.session-form h3 { font-size:1rem; font-weight:700; margin-bottom:1rem; color:var(--accent2); }
+
+/* EXAM */
+.exam-cat-card { background:var(--card2); border:1px solid var(--border); border-radius:16px; padding:1.5rem; cursor:pointer; transition:all .2s; text-align:center; }
+.exam-cat-card:hover { border-color:var(--accent); background:rgba(245,158,11,.05); }
+.exam-cat-card .cat-icon { font-size:2.5rem; margin-bottom:.5rem; }
+.exam-cat-card h3 { font-size:1rem; font-weight:700; margin-bottom:.3rem; }
+.exam-cat-card p { font-size:.8rem; color:var(--text2); }
+.exam-container { background:var(--card2); border:1px solid var(--border); border-radius:20px; padding:2rem; max-width:800px; margin:0 auto; }
+.exam-header { display:flex; justify-content:space-between; align-items:center; margin-bottom:1.5rem; flex-wrap:wrap; gap:1rem; }
+.exam-timer { background:rgba(239,68,68,.12); border:1px solid rgba(239,68,68,.3); border-radius:10px; padding:8px 18px; font-family:'Space Mono',monospace; font-size:1.2rem; color:var(--red); }
+.progress-bar { height:6px; background:var(--bg3); border-radius:3px; margin-bottom:2rem; }
+.progress-fill { height:100%; background:linear-gradient(90deg,var(--accent),var(--blue)); border-radius:3px; transition:width .4s; }
+.question-block { margin-bottom:2rem; }
+.question-num { font-size:.78rem; color:var(--text3); text-transform:uppercase; letter-spacing:.8px; margin-bottom:.5rem; }
+.question-text { font-size:1.05rem; font-weight:600; margin-bottom:1.2rem; line-height:1.6; }
+.options-list { display:flex; flex-direction:column; gap:.6rem; }
+.option-btn { padding:12px 16px; background:var(--bg3); border:1px solid var(--border); border-radius:12px; color:var(--text); cursor:pointer; text-align:left; font-family:'Hind Siliguri',sans-serif; font-size:.92rem; transition:all .2s; }
+.option-btn:hover { border-color:var(--blue); background:rgba(59,130,246,.08); }
+.option-btn.selected { border-color:var(--accent); background:rgba(245,158,11,.1); color:var(--accent); }
+.option-btn.correct { border-color:var(--green); background:rgba(16,185,129,.12); color:var(--green); }
+.option-btn.wrong { border-color:var(--red); background:rgba(239,68,68,.1); color:var(--red); }
+.exam-nav { display:flex; justify-content:space-between; align-items:center; margin-top:1.5rem; flex-wrap:wrap; gap:1rem; }
+.result-card { text-align:center; background:var(--card2); border:1px solid var(--border); border-radius:20px; padding:3rem 2rem; max-width:600px; margin:2rem auto; }
+.result-score { font-family:'Bebas Neue',sans-serif; font-size:5rem; line-height:1; background:linear-gradient(135deg,var(--accent),var(--blue)); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text; }
+.result-grade { font-size:1.5rem; font-weight:700; margin:.5rem 0; }
+.result-details { display:flex; gap:1.5rem; justify-content:center; margin:1.5rem 0; flex-wrap:wrap; }
+.result-item { text-align:center; }
+.result-item .val { font-family:'Bebas Neue',sans-serif; font-size:1.8rem; color:var(--accent2); }
+.result-item .key { font-size:.78rem; color:var(--text3); text-transform:uppercase; }
+
+/* LEADERBOARD */
+.rank-1 { color:#ffd700; font-weight:800; }
+.rank-2 { color:#c0c0c0; font-weight:700; }
+.rank-3 { color:#cd7f32; font-weight:700; }
+.avatar { width:34px; height:34px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-weight:700; font-size:.85rem; margin-right:8px; }
+
+/* TODO */
+.todo-item { display:flex; align-items:center; gap:.8rem; background:var(--card2); border:1px solid var(--border); border-radius:12px; padding:10px 14px; transition:opacity .2s; }
+.todo-item.done { opacity:.5; }
+.todo-item.done .todo-text { text-decoration:line-through; color:var(--text3); }
+.todo-cb { width:18px; height:18px; accent-color:var(--green); cursor:pointer; }
+.todo-text { flex:1; font-size:.92rem; }
+.btn-icon { background:none; border:none; cursor:pointer; color:var(--text3); font-size:1rem; transition:color .2s; padding:2px 6px; }
+.btn-icon:hover { color:var(--red); }
+
+/* QUIZ CREATOR */
+.question-item { background:var(--bg3); border:1px solid var(--border); border-radius:14px; padding:1.2rem; margin-bottom:1rem; }
+.options-grid { display:grid; grid-template-columns:1fr 1fr; gap:.5rem; margin-top:.7rem; }
+.option-input-wrap { position:relative; }
+.option-input-wrap input { padding-right:36px; }
+.correct-mark { position:absolute; right:10px; top:50%; transform:translateY(-50%); cursor:pointer; font-size:1rem; color:var(--text3); transition:color .2s; }
+.correct-mark.active { color:var(--green); }
+
+/* PROFILE */
+.profile-card { background:var(--card2); border:1px solid var(--border); border-radius:20px; padding:2rem; display:flex; align-items:center; gap:1.5rem; flex-wrap:wrap; margin-bottom:2rem; }
+.profile-avatar-big { width:80px; height:80px; border-radius:50%; background:linear-gradient(135deg,var(--accent),var(--blue)); display:flex; align-items:center; justify-content:center; font-size:2rem; font-weight:700; flex-shrink:0; }
+
+/* CHART */
+.chart-bar-wrap { display:flex; align-items:flex-end; gap:6px; height:120px; margin-top:1rem; }
+.chart-bar-item { flex:1; display:flex; flex-direction:column; align-items:center; gap:4px; height:100%; justify-content:flex-end; }
+.chart-bar { width:100%; background:linear-gradient(180deg,var(--accent),var(--accent3)); border-radius:4px 4px 0 0; min-height:4px; transition:height .5s; }
+.chart-label { font-size:.65rem; color:var(--text3); }
+
+/* TABS */
+.tabs { display:flex; gap:.5rem; margin-bottom:1.5rem; flex-wrap:wrap; }
+.tab-btn { padding:8px 18px; border-radius:10px; border:1px solid var(--border); background:transparent; color:var(--text2); cursor:pointer; font-family:'Hind Siliguri',sans-serif; font-size:.85rem; font-weight:600; transition:all .2s; }
+.tab-btn.active { background:linear-gradient(135deg,var(--accent),var(--accent3)); color:#000; border-color:transparent; }
+
+/* SCREEN TIME */
+.screen-input { display:flex; gap:.5rem; align-items:center; flex-wrap:wrap; margin-bottom:1rem; }
+.screen-cat { display:flex; align-items:center; gap:.5rem; background:var(--card2); border:1px solid var(--border); border-radius:12px; padding:8px 14px; margin-bottom:.5rem; }
+.screen-cat-label { flex:1; font-size:.9rem; }
+.screen-cat-time { font-family:'Space Mono',monospace; color:var(--accent); font-size:.9rem; min-width:60px; text-align:right; }
+
+/* PUBLIC DASHBOARD SPECIFIC */
+.dash-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(280px,1fr)); gap:1.5rem; }
+.dash-widget { background:var(--card2); border:1px solid var(--border); border-radius:20px; padding:1.5rem; }
+.dash-widget h3 { font-size:.9rem; color:var(--text3); text-transform:uppercase; letter-spacing:.8px; margin-bottom:1rem; font-weight:600; }
+
+/* FOOTER */
+footer { background:var(--bg2); border-top:1px solid var(--border); padding:3rem 1.5rem 2rem; text-align:center; color:var(--text3); font-size:.85rem; }
+footer .footer-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:2rem; text-align:left; max-width:1000px; margin:0 auto 2rem; }
+footer h4 { font-size:.85rem; font-weight:700; color:var(--text2); text-transform:uppercase; letter-spacing:.8px; margin-bottom:.8rem; }
+footer ul { list-style:none; display:flex; flex-direction:column; gap:.4rem; }
+footer ul a { color:var(--text3); text-decoration:none; font-size:.85rem; cursor:pointer; }
+footer ul a:hover { color:var(--accent); }
+
+/* TOAST */
+.toast { position:fixed; bottom:24px; right:24px; z-index:400; background:var(--card2); border:1px solid var(--accent); border-radius:12px; padding:12px 20px; font-size:.9rem; color:var(--accent); font-weight:600; animation:toastIn .3s ease; display:none; }
+.toast.show { display:block; }
+@keyframes toastIn { from{opacity:0;transform:translateY(16px)} to{opacity:1;transform:none} }
+
+/* GROUP STUDY */
+.group-card { background:var(--card2); border:1px solid var(--border); border-radius:16px; padding:1.2rem; margin-bottom:.8rem; display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:.5rem; }
+.group-members { display:flex; gap:-8px; }
+.member-av { width:28px; height:28px; border-radius:50%; border:2px solid var(--bg2); display:inline-flex; align-items:center; justify-content:center; font-size:.7rem; font-weight:700; margin-right:-6px; }
+
+/* RESPONSIVE */
+@media(max-width:768px) {
+  .nav-links { display:none; }
+  .hamburger { display:flex; }
+  .hero h1 { font-size:3rem; }
+  .options-grid { grid-template-columns:1fr; }
+  .form-row { grid-template-columns:1fr; }
+  nav { padding:0 1rem; }
+  .profile-card { flex-direction:column; text-align:center; }
+  .dash-grid { grid-template-columns:1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav>
+  <div class="logo" onclick="showPage('home')">
+    <div class="logo-icon">C</div>
+    <span>THE COMEBACK</span>
+  </div>
+  <ul class="nav-links" id="navLinks">
+    <li><a href="#" class="active" onclick="showPage('home',this)">হোম</a></li>
+    <li><a href="#" onclick="showPage('self-tracker',this)">📊 Self Tracker</a></li>
+    <li><a href="#" onclick="showPage('reports',this)">📈 রিপোর্ট</a></li>
+    <li><a href="#" onclick="showPage('leaderboard',this)">🏆 লিডারবোর্ড</a></li>
+    <li><a href="#" onclick="showPage('todo',this)">✅ টু-ডু</a></li>
+    <li><a href="#" onclick="showPage('quiz-creator',this)">✏️ কুইজ</a></li>
+    <li><a href="#" onclick="showPage('public-dashboard',this)">🌐 Dashboard</a></li>
+    <li><a href="#" onclick="showPage('profile',this)">👤 প্রোফাইল</a></li>
+  </ul>
+  <div class="nav-right">
+    <button class="btn-login" id="loginBtn" onclick="toggleLogin()">লগইন</button>
+    <div class="hamburger" onclick="toggleMobileMenu()"><span></span><span></span><span></span></div>
+  </div>
+</nav>
+
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="close-menu" onclick="toggleMobileMenu()">✕</button>
+  <a href="#" onclick="showPage('home');toggleMobileMenu()">🏠 হোম</a>
+  <a href="#" onclick="showPage('self-tracker');toggleMobileMenu()">📊 Self Tracker</a>
+  <a href="#" onclick="showPage('reports');toggleMobileMenu()">📈 স্টাডি রিপোর্ট</a>
+  <a href="#" onclick="showPage('session-report');toggleMobileMenu()">🗂️ Session Report</a>
+  <a href="#" onclick="showPage('todo-report');toggleMobileMenu()">✅ To-do Report</a>
+  <a href="#" onclick="showPage('leaderboard');toggleMobileMenu()">🏆 লিডারবোর্ড</a>
+  <a href="#" onclick="showPage('group-leaderboard');toggleMobileMenu()">👥 Group Leaderboard</a>
+  <a href="#" onclick="showPage('screen-time');toggleMobileMenu()">📱 Screen Time LB</a>
+  <a href="#" onclick="showPage('public-dashboard');toggleMobileMenu()">🌐 Public Dashboard</a>
+  <a href="#" onclick="showPage('task-report');toggleMobileMenu()">📋 Task User Report</a>
+  <a href="#" onclick="showPage('task-dashboard');toggleMobileMenu()">📌 Task Dashboard</a>
+  <a href="#" onclick="showPage('quiz-creator');toggleMobileMenu()">✏️ Quiz Creator</a>
+  <a href="#" onclick="showPage('quiz-leaderboard');toggleMobileMenu()">🏅 Quiz Leaderboard</a>
+  <a href="#" onclick="showPage('task-leaderboard');toggleMobileMenu()">🎯 Task Leaderboard</a>
+  <a href="#" onclick="showPage('profile');toggleMobileMenu()">👤 প্রোফাইল</a>
+</div>
+
+<!-- LOGIN MODAL -->
+<div class="modal-overlay" id="loginModal">
+  <div class="modal">
+    <button class="modal-close" onclick="toggleLogin()">✕</button>
+    <h2>লগইন করুন</h2>
+    <div class="form-group"><label>ইউজারনেম</label><input type="text" id="loginUser" placeholder="ইউজারনেম লিখুন"></div>
+    <div class="form-group"><label>পাসওয়ার্ড</label><input type="password" id="loginPass" placeholder="পাসওয়ার্ড লিখুন"></div>
+    <button class="btn-primary" style="width:100%" onclick="doLogin()">লগইন</button>
+    <p style="text-align:center;margin-top:1rem;font-size:.85rem;color:var(--text3)">একাউন্ট নেই? <a href="#" style="color:var(--accent)">WhatsApp-এ যোগাযোগ করুন</a></p>
+  </div>
+</div>
+
+<!-- ══════════ HOME ══════════ -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-badge">🔥 বাংলাদেশের সেরা মেন্টরশিপ প্ল্যাটফর্ম</div>
+    <h1>THE COMEBACK<br>MENTORSHIP</h1>
+    <p>তোমার স্বপ্নের লক্ষ্যে পৌঁছানোর সবচেয়ে স্মার্ট পথ।</p>
+    <div class="hero-btns">
+      <button class="btn-primary" onclick="showPage('self-tracker')">📊 ট্র্যাকার শুরু করো</button>
+      <button class="btn-secondary" onclick="showPage('public-dashboard')">🌐 Dashboard দেখো</button>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item"><div class="stat-num">500+</div><div class="stat-label">স্টুডেন্ট</div></div>
+      <div class="stat-item"><div class="stat-num">1200+</div><div class="stat-label">কুইজ প্রশ্ন</div></div>
+      <div class="stat-item"><div class="stat-num">98%</div><div class="stat-label">সাফল্যের হার</div></div>
+      <div class="stat-item"><div class="stat-num">50+</div><div class="stat-label">বিষয়</div></div>
+    </div>
+  </div>
+  <div class="section" style="padding-top:0">
+    <div style="text-align:center;margin-bottom:1.5rem">
+      <div class="section-title">সকল ফিচার</div>
+      <div class="section-sub">একটি প্ল্যাটফর্মে সব কিছু</div>
+    </div>
+    <div class="cards-grid">
+      <div class="card" onclick="showPage('self-tracker')"><div class="card-icon">📊</div><h3>Self Tracker</h3><p>নিজের পড়াশোনা ট্র্যাক করো।</p></div>
+      <div class="card" onclick="showPage('reports')"><div class="card-icon">📈</div><h3>Study User Report</h3><p>সাপ্তাহিক ও মাসিক রিপোর্ট।</p></div>
+      <div class="card" onclick="showPage('session-report')"><div class="card-icon">🗂️</div><h3>Session Report</h3><p>প্রতিটি সেশনের বিস্তারিত।</p></div>
+      <div class="card" onclick="showPage('todo-report')"><div class="card-icon">✅</div><h3>To-do Report</h3><p>টাস্ক সম্পন্নের পরিসংখ্যান।</p></div>
+      <div class="card" onclick="showPage('leaderboard')"><div class="card-icon">🏆</div><h3>Study Leaderboard</h3><p>সেরা পড়ুয়াদের তালিকা।</p></div>
+      <div class="card" onclick="showPage('group-leaderboard')"><div class="card-icon">👥</div><h3>Group Study LB</h3><p>গ্রুপ ভিত্তিক র‍্যাংকিং।</p></div>
+      <div class="card" onclick="showPage('screen-time')"><div class="card-icon">📱</div><h3>Screen Time LB</h3><p>স্ক্রিন টাইম লিডারবোর্ড।</p></div>
+      <div class="card" onclick="showPage('public-dashboard')"><div class="card-icon">🌐</div><h3>Public Dashboard</h3><p>সকলের পরিসংখ্যান এক জায়গায়।</p></div>
+      <div class="card" onclick="showPage('task-report')"><div class="card-icon">📋</div><h3>Task User Report</h3><p>প্রতিটি ইউজারের টাস্ক রিপোর্ট।</p></div>
+      <div class="card" onclick="showPage('task-dashboard')"><div class="card-icon">📌</div><h3>Task Dashboard</h3><p>সকল টাস্কের ড্যাশবোর্ড।</p></div>
+      <div class="card" onclick="showPage('quiz-creator')"><div class="card-icon">✏️</div><h3>Quiz Creator</h3><p>নিজে কুইজ তৈরি করো।</p></div>
+      <div class="card" onclick="showPage('quiz-leaderboard')"><div class="card-icon">🏅</div><h3>Quiz Leaderboard</h3><p>কুইজে সেরাদের তালিকা।</p></div>
+      <div class="card" onclick="showPage('task-leaderboard')"><div class="card-icon">🎯</div><h3>Task Leaderboard</h3><p>সবচেয়ে বেশি টাস্ক সম্পন্ন।</p></div>
+      <div class="card" onclick="showPage('profile')"><div class="card-icon">👤</div><h3>প্রোফাইল</h3><p>তোমার সকল পরিসংখ্যান।</p></div>
+    </div>
+  </div>
+  <footer>
+    <div class="footer-grid">
+      <div><h4>The Comeback Mentorship</h4><p style="font-size:.83rem;color:var(--text3);line-height:1.7;margin-top:.4rem">তোমার স্বপ্নের লক্ষ্যে পৌঁছানোর নির্ভরযোগ্য সঙ্গী।</p></div>
+      <div><h4>ফিচার</h4><ul>
+        <li><a onclick="showPage('self-tracker')">Self Tracker</a></li>
+        <li><a onclick="showPage('reports')">Study Report</a></li>
+        <li><a onclick="showPage('leaderboard')">Leaderboard</a></li>
+        <li><a onclick="showPage('quiz-creator')">Quiz Creator</a></li>
+      </ul></div>
+      <div><h4>যোগাযোগ</h4><ul><li><a>Facebook</a></li><li><a>YouTube</a></li><li><a>WhatsApp</a></li></ul></div>
+    </div>
+    <p>© 2026 The Comeback Mentorship. সকল অধিকার সংরক্ষিত।</p>
+  </footer>
+</div>
+
+<!-- ══════════ SELF TRACKER ══════════ -->
+<div class="page" id="page-self-tracker">
+  <div class="section">
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:2rem">
+      <div><div class="section-title">📊 Self Tracker</div><div class="section-sub">তোমার দৈনিক পড়াশোনা ট্র্যাক করো</div></div>
+      <button class="btn-primary" onclick="document.getElementById('addSessionForm').style.display='block'">+ সেশন যোগ করো</button>
+    </div>
+    <div class="stats-row">
+      <div class="stat-card"><div class="num" id="totalHours">0h</div><div class="lbl">এই সপ্তাহ</div></div>
+      <div class="stat-card"><div class="num" id="totalSessions">0</div><div class="lbl">মোট সেশন</div></div>
+      <div class="stat-card"><div class="num" id="avgSession">0</div><div class="lbl">গড় (মিনিট)</div></div>
+      <div class="stat-card"><div class="num" id="todayHours">0h</div><div class="lbl">আজকে</div></div>
+      <div class="stat-card"><div class="num" id="streakDays">0</div><div class="lbl">Streak (দিন)</div></div>
+    </div>
+
+    <!-- Weekly chart -->
+    <div class="card" style="margin-bottom:1.5rem">
+      <div style="font-size:.85rem;color:var(--text2);font-weight:600;margin-bottom:.5rem">📅 সাপ্তাহিক চার্ট</div>
+      <div class="chart-bar-wrap" id="weekChart"></div>
+    </div>
+
+    <div class="session-form" id="addSessionForm" style="display:none">
+      <h3>নতুন সেশন যোগ করো</h3>
+      <div class="form-row">
+        <div class="form-group"><label>বিষয়</label>
+          <select id="subjectSelect"><option>গণিত</option><option>পদার্থবিজ্ঞান</option><option>রসায়ন</option><option>জীববিজ্ঞান</option><option>ইংরেজি</option><option>বাংলা</option><option>তথ্য ও যোগাযোগ প্রযুক্তি</option><option>অন্যান্য</option></select></div>
+        <div class="form-group"><label>সময় (মিনিট)</label><input type="number" id="sessionMins" placeholder="45" min="1"></div>
+        <div class="form-group"><label>তারিখ</label><input type="date" id="sessionDate"></div>
+        <div class="form-group"><label>নোট</label><input type="text" id="sessionNote" placeholder="কী পড়লে?"></div>
+      </div>
+      <div style="display:flex;gap:.5rem;margin-top:.5rem">
+        <button class="btn-primary" onclick="addSession()">✓ যোগ করো</button>
+        <button class="btn-secondary" onclick="document.getElementById('addSessionForm').style.display='none'">বাতিল</button>
+      </div>
+    </div>
+    <div class="card" style="padding:0;overflow:auto">
+      <table class="data-table">
+        <thead><tr><th>তারিখ</th><th>বিষয়</th><th>সময়</th><th>নোট</th><th></th></tr></thead>
+        <tbody id="sessionsBody"><tr><td colspan="5" style="text-align:center;color:var(--text3);padding:2rem">কোনো সেশন নেই।</td></tr></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ STUDY USER REPORT ══════════ -->
+<div class="page" id="page-reports">
+  <div class="section">
+    <div class="section-title">📈 Study User Report</div>
+    <div class="section-sub">তোমার পড়াশোনার বিস্তারিত বিশ্লেষণ</div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchReportTab('weekly',this)">সাপ্তাহিক</button>
+      <button class="tab-btn" onclick="switchReportTab('monthly',this)">মাসিক</button>
+      <button class="tab-btn" onclick="switchReportTab('subject',this)">বিষয়ভিত্তিক</button>
+    </div>
+    <div id="reportContent"></div>
+  </div>
+</div>
+
+<!-- ══════════ SESSION REPORT ══════════ -->
+<div class="page" id="page-session-report">
+  <div class="section">
+    <div class="section-title">🗂️ Session Report</div>
+    <div class="section-sub">প্রতিটি সেশনের বিস্তারিত রিপোর্ট</div>
+    <div class="stats-row" id="sessionReportStats"></div>
+    <div style="display:flex;gap:.5rem;margin-bottom:1rem;flex-wrap:wrap">
+      <select id="srSubjectFilter" class="fi" style="padding:8px 14px;background:var(--card2);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:'Hind Siliguri',sans-serif;outline:none;" onchange="renderSessionReport()">
+        <option value="">সব বিষয়</option>
+        <option>গণিত</option><option>পদার্থবিজ্ঞান</option><option>রসায়ন</option><option>জীববিজ্ঞান</option><option>ইংরেজি</option><option>বাংলা</option><option>তথ্য ও যোগাযোগ প্রযুক্তি</option><option>অন্যান্য</option>
+      </select>
+      <input type="date" id="srDateFilter" class="fi" style="padding:8px 14px;background:var(--card2);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:'Hind Siliguri',sans-serif;outline:none;" onchange="renderSessionReport()">
+    </div>
+    <div class="card" style="padding:0;overflow:auto">
+      <table class="data-table">
+        <thead><tr><th>#</th><th>তারিখ</th><th>বিষয়</th><th>সময়</th><th>নোট</th></tr></thead>
+        <tbody id="sessionReportBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ TODO REPORT ══════════ -->
+<div class="page" id="page-todo-report">
+  <div class="section">
+    <div class="section-title">✅ To-do List Report</div>
+    <div class="section-sub">টাস্কের পরিসংখ্যান ও বিশ্লেষণ</div>
+    <div class="stats-row">
+      <div class="stat-card"><div class="num" id="trTotal">0</div><div class="lbl">মোট টাস্ক</div></div>
+      <div class="stat-card"><div class="num" id="trDone">0</div><div class="lbl">সম্পন্ন</div></div>
+      <div class="stat-card"><div class="num" id="trPending">0</div><div class="lbl">বাকি</div></div>
+      <div class="stat-card"><div class="num" id="trRate">0%</div><div class="lbl">সম্পন্নের হার</div></div>
+    </div>
+    <!-- progress bar -->
+    <div class="card" style="margin-bottom:1.5rem">
+      <div style="font-size:.85rem;color:var(--text2);font-weight:600;margin-bottom:.8rem">সম্পন্নের হার</div>
+      <div style="height:14px;background:var(--bg3);border-radius:7px;overflow:hidden">
+        <div id="trProgressBar" style="height:100%;background:linear-gradient(90deg,var(--green),var(--accent));border-radius:7px;transition:width .5s;width:0%"></div>
+      </div>
+    </div>
+    <div class="card" style="padding:0;overflow:auto">
+      <table class="data-table">
+        <thead><tr><th>#</th><th>টাস্ক</th><th>অবস্থা</th><th>তৈরির তারিখ</th></tr></thead>
+        <tbody id="todoReportBody"></tbody>
+      </table>
+    </div>
+
+    <!-- Daily todo section -->
+    <div style="margin-top:2rem">
+      <div class="section-title" style="font-size:1.4rem">📝 টু-ডু লিস্ট</div>
+      <div style="display:flex;gap:.5rem;margin:1rem 0">
+        <input type="text" id="todoInput" class="fi" style="flex:1;padding:10px 14px;background:var(--card2);border:1px solid var(--border);border-radius:10px;color:var(--text);font-family:'Hind Siliguri',sans-serif;outline:none;" placeholder="নতুন টাস্ক লিখুন..." onkeydown="if(event.key==='Enter')addTodo()">
+        <button class="btn-primary" onclick="addTodo()">+ যোগ করো</button>
+      </div>
+      <div id="todoList"><div style="text-align:center;color:var(--text3);padding:1rem">কোনো টাস্ক নেই।</div></div>
+      <div style="margin-top:1rem;display:flex;justify-content:space-between;align-items:center;color:var(--text3);font-size:.85rem">
+        <span id="todoStats">মোট: 0 | সম্পন্ন: 0</span>
+        <button class="btn-icon" onclick="clearDoneTodos()">সম্পন্ন মুছুন</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ STUDY LEADERBOARD ══════════ -->
+<div class="page" id="page-leaderboard">
+  <div class="section">
+    <div class="section-title">🏆 Study Leaderboard</div>
+    <div class="section-sub">সবচেয়ে বেশি পড়েছে কে?</div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchLbTab('study',this)">📊 স্টাডি টাইম</button>
+      <button class="tab-btn" onclick="switchLbTab('exam',this)">📝 পরীক্ষার নম্বর</button>
+    </div>
+    <div class="card" style="padding:0;overflow:auto">
+      <table class="data-table">
+        <thead><tr><th>র‍্যাংক</th><th>নাম</th><th>স্কোর / সময়</th><th>গ্রেড</th></tr></thead>
+        <tbody id="lbBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ GROUP STUDY LEADERBOARD ══════════ -->
+<div class="page" id="page-group-leaderboard">
+  <div class="section">
+    <div class="section-title">👥 Group Study Leaderboard</div>
+    <div class="section-sub">গ্রুপ ভিত্তিক পড়াশোনার র‍্যাংকিং</div>
+    <div class="stats-row">
+      <div class="stat-card"><div class="num">5</div><div class="lbl">মোট গ্রুপ</div></div>
+      <div class="stat-card"><div class="num">47</div><div class="lbl">সক্রিয় সদস্য</div></div>
+      <div class="stat-card"><div class="num">312h</div><div class="lbl">মোট পড়া (সপ্তাহ)</div></div>
+    </div>
+    <div id="groupLbList"></div>
+  </div>
+</div>
+
+<!-- ══════════ SCREEN TIME LEADERBOARD ══════════ -->
+<div class="page" id="page-screen-time">
+  <div class="section">
+    <div class="section-title">📱 Screen Time Leaderboard</div>
+    <div class="section-sub">স্ক্রিন টাইম লগ ও লিডারবোর্ড</div>
+
+    <!-- Log screen time -->
+    <div class="session-form" style="margin-bottom:1.5rem">
+      <h3>📲 আজকের স্ক্রিন টাইম লগ করো</h3>
+      <div class="form-row">
+        <div class="form-group"><label>ক্যাটাগরি</label>
+          <select id="stCategory"><option>পড়াশোনা</option><option>সোশ্যাল মিডিয়া</option><option>বিনোদন</option><option>গেম</option><option>অন্যান্য</option></select></div>
+        <div class="form-group"><label>সময় (মিনিট)</label><input type="number" id="stMins" placeholder="30" min="1"></div>
+        <div class="form-group"><label>তারিখ</label><input type="date" id="stDate"></div>
+      </div>
+      <button class="btn-primary" onclick="addScreenTime()">✓ লগ করো</button>
+    </div>
+
+    <!-- My screen time summary -->
+    <div class="dash-grid" style="margin-bottom:1.5rem">
+      <div class="dash-widget">
+        <h3>আমার স্ক্রিন টাইম (আজ)</h3>
+        <div id="myScreenTimeCats"></div>
+      </div>
+      <div class="dash-widget">
+        <h3>সাপ্তাহিক মোট</h3>
+        <div class="chart-bar-wrap" id="stWeekChart" style="height:100px"></div>
+      </div>
+    </div>
+
+    <!-- Leaderboard: least screen time (productive) -->
+    <div class="card" style="padding:0;overflow:auto">
+      <table class="data-table">
+        <thead><tr><th>র‍্যাংক</th><th>নাম</th><th>পড়াশোনা টাইম</th><th>সোশ্যাল মিডিয়া</th><th>মোট</th></tr></thead>
+        <tbody id="stLbBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PUBLIC DASHBOARD ══════════ -->
+<div class="page" id="page-public-dashboard">
+  <div class="section">
+    <div class="section-title">🌐 Public Dashboard</div>
+    <div class="section-sub">সকল স্টুডেন্টের পরিসংখ্যান</div>
+    <div class="stats-row">
+      <div class="stat-card"><div class="num">487</div><div class="lbl">মোট স্টুডেন্ট</div></div>
+      <div class="stat-card"><div class="num">2,847h</div><div class="lbl">মোট পড়া (সপ্তাহ)</div></div>
+      <div class="stat-card"><div class="num">1,234</div><div class="lbl">পরীক্ষা দেওয়া হয়েছে</div></div>
+      <div class="stat-card"><div class="num">78%</div><div class="lbl">গড় নম্বর</div></div>
+      <div class="stat-card"><div class="num">4,521</div><div class="lbl">টাস্ক সম্পন্ন</div></div>
+    </div>
+    <div class="dash-grid">
+      <div class="dash-widget">
+        <h3>📅 সাপ্তাহিক অ্যাক্টিভিটি</h3>
+        <div class="chart-bar-wrap" id="pubWeekChart"></div>
+      </div>
+      <div class="dash-widget">
+        <h3>📚 বিষয়ভিত্তিক পড়া</h3>
+        <div id="pubSubjectChart"></div>
+      </div>
+      <div class="dash-widget">
+        <h3>🏆 আজকের সেরারা</h3>
+        <div id="pubTopStudents"></div>
+      </div>
+      <div class="dash-widget">
+        <h3>📊 রিয়েল-টাইম স্ট্যাটস</h3>
+        <div id="pubRealtime"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ TASK USER REPORT ══════════ -->
+<div class="page" id="page-task-report">
+  <div class="section">
+    <div class="section-title">📋 Task User Report</div>
+    <div class="section-sub">প্রতিটি ইউজারের টাস্ক সম্পন্নের রিপোর্ট</div>
+    <div class="stats-row" id="taskUserStats"></div>
+    <div class="card" style="padding:0;overflow:auto">
+      <table class="data-table">
+        <thead><tr><th>নাম</th><th>মোট টাস্ক</th><th>সম্পন্ন</th><th>বাকি</th><th>হার</th></tr></thead>
+        <tbody id="taskUserBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ TASK DASHBOARD ══════════ -->
+<div class="page" id="page-task-dashboard">
+  <div class="section">
+    <div class="section-title">📌 Task Dashboard</div>
+    <div class="section-sub">সকল টাস্কের ওভারভিউ</div>
+    <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem">
+      <div class="tabs" style="margin:0">
+        <button class="tab-btn active" onclick="switchTaskTab('all',this)">সব</button>
+        <button class="tab-btn" onclick="switchTaskTab('pending',this)">বাকি</button>
+        <button class="tab-btn" onclick="switchTaskTab('done',this)">সম্পন্ন</button>
+        <button class="tab-btn" onclick="switchTaskTab('high',this)">জরুরি</button>
+      </div>
+      <button class="btn-primary" onclick="document.getElementById('addTaskModal').classList.add('open')">+ নতুন টাস্ক</button>
+    </div>
+    <div class="stats-row">
+      <div class="stat-card"><div class="num" id="tdTotal">0</div><div class="lbl">মোট</div></div>
+      <div class="stat-card"><div class="num" id="tdPending">0</div><div class="lbl">বাকি</div></div>
+      <div class="stat-card"><div class="num" id="tdDone">0</div><div class="lbl">সম্পন্ন</div></div>
+      <div class="stat-card"><div class="num" id="tdHigh">0</div><div class="lbl">জরুরি</div></div>
+    </div>
+    <div id="taskDashboardList"></div>
+  </div>
+</div>
+
+<!-- Add Task Modal -->
+<div class="modal-overlay" id="addTaskModal">
+  <div class="modal">
+    <button class="modal-close" onclick="document.getElementById('addTaskModal').classList.remove('open')">✕</button>
+    <h2>নতুন টাস্ক</h2>
+    <div class="form-group"><label>টাস্কের নাম</label><input type="text" id="taskTitle" placeholder="টাস্ক লিখুন"></div>
+    <div class="form-group"><label>বিষয়</label>
+      <select id="taskSubject"><option>গণিত</option><option>পদার্থবিজ্ঞান</option><option>রসায়ন</option><option>ইংরেজি</option><option>সাধারণ</option></select></div>
+    <div class="form-group"><label>অগ্রাধিকার</label>
+      <select id="taskPriority"><option value="high">🔴 জরুরি</option><option value="medium" selected>🟡 মাঝারি</option><option value="low">🟢 কম</option></select></div>
+    <div class="form-group"><label>সময়সীমা</label><input type="date" id="taskDeadline"></div>
+    <div class="form-group"><label>বিবরণ</label><textarea id="taskDesc" rows="3" placeholder="টাস্কের বিবরণ..."></textarea></div>
+    <button class="btn-primary" style="width:100%" onclick="addTask()">✓ যোগ করো</button>
+  </div>
+</div>
+
+<!-- ══════════ QUIZ CREATOR ══════════ -->
+<div class="page" id="page-quiz-creator">
+  <div class="section">
+    <div class="section-title">✏️ Quiz Creator</div>
+    <div class="section-sub">নিজের কুইজ তৈরি করো এবং পরীক্ষা দাও</div>
+    <div style="background:var(--card2);border:1px solid var(--border);border-radius:20px;padding:2rem;margin-bottom:2rem">
+      <div class="form-row" style="margin-bottom:1rem">
+        <div class="form-group"><label>কুইজের নাম</label><input type="text" id="quizTitle" placeholder="যেমন: গণিত অধ্যায় ১"></div>
+        <div class="form-group"><label>বিষয়</label>
+          <select id="quizSubject"><option>গণিত</option><option>পদার্থবিজ্ঞান</option><option>রসায়ন</option><option>ইংরেজি</option><option>অন্যান্য</option></select></div>
+      </div>
+      <div id="quizQuestionsContainer"></div>
+      <div style="display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1rem">
+        <button class="btn-secondary" onclick="addQuizQuestion()">+ প্রশ্ন যোগ করো</button>
+        <button class="btn-primary" onclick="saveQuiz()">💾 সংরক্ষণ করো</button>
+      </div>
+    </div>
+    <div class="section-title" style="font-size:1.4rem;margin-bottom:1rem">সংরক্ষিত কুইজসমূহ</div>
+    <div id="savedQuizzesList"></div>
+  </div>
+</div>
+
+<!-- ══════════ QUIZ LEADERBOARD ══════════ -->
+<div class="page" id="page-quiz-leaderboard">
+  <div class="section">
+    <div class="section-title">🏅 Quiz Leaderboard</div>
+    <div class="section-sub">কুইজে সেরা পারফর্মাররা</div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchQuizLbTab('all',this)">সব কুইজ</button>
+      <button class="tab-btn" onclick="switchQuizLbTab('math',this)">গণিত</button>
+      <button class="tab-btn" onclick="switchQuizLbTab('physics',this)">পদার্থবিজ্ঞান</button>
+      <button class="tab-btn" onclick="switchQuizLbTab('general',this)">সাধারণ জ্ঞান</button>
+    </div>
+    <div class="card" style="padding:0;overflow:auto">
+      <table class="data-table">
+        <thead><tr><th>র‍্যাংক</th><th>নাম</th><th>কুইজ</th><th>নম্বর</th><th>সময়</th></tr></thead>
+        <tbody id="quizLbBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ TASK LEADERBOARD ══════════ -->
+<div class="page" id="page-task-leaderboard">
+  <div class="section">
+    <div class="section-title">🎯 Task Leaderboard</div>
+    <div class="section-sub">সবচেয়ে বেশি টাস্ক সম্পন্ন করেছে কে?</div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTaskLbTab('weekly',this)">সাপ্তাহিক</button>
+      <button class="tab-btn" onclick="switchTaskLbTab('monthly',this)">মাসিক</button>
+      <button class="tab-btn" onclick="switchTaskLbTab('alltime',this)">সর্বকালীন</button>
+    </div>
+    <div class="card" style="padding:0;overflow:auto">
+      <table class="data-table">
+        <thead><tr><th>র‍্যাংক</th><th>নাম</th><th>সম্পন্ন টাস্ক</th><th>মোট টাস্ক</th><th>হার</th></tr></thead>
+        <tbody id="taskLbBody"></tbody>
+      </table>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════ PROFILE ══════════ -->
+<div class="page" id="page-profile">
+  <div class="section">
+    <div class="profile-card">
+      <div class="profile-avatar-big" id="profileAvatarBig">অ</div>
+      <div>
+        <h2 id="profileName" style="font-size:1.4rem;font-weight:700">অতিথি ব্যবহারকারী</h2>
+        <p id="profileEmail" style="color:var(--text2);font-size:.9rem">লগইন করুন</p>
+        <div style="margin-top:.5rem"><span class="tag tag-amber">🌟 মেম্বার</span></div>
+      </div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-card"><div class="num" id="pTotalHours">0h</div><div class="lbl">মোট পড়া</div></div>
+      <div class="stat-card"><div class="num" id="pExamsTaken">0</div><div class="lbl">পরীক্ষা</div></div>
+      <div class="stat-card"><div class="num" id="pAvgScore">0%</div><div class="lbl">গড় নম্বর</div></div>
+      <div class="stat-card"><div class="num" id="pStreak">0</div><div class="lbl">Streak</div></div>
+      <div class="stat-card"><div class="num" id="pTasksDone">0</div><div class="lbl">টাস্ক সম্পন্ন</div></div>
+      <div class="stat-card"><div class="num" id="pQuizDone">0</div><div class="lbl">কুইজ দেওয়া</div></div>
+    </div>
+    <div class="card">
+      <h3 style="margin-bottom:1rem;color:var(--accent2)">⚙️ প্রোফাইল সম্পাদনা</h3>
+      <div class="form-row">
+        <div class="form-group"><label>নাম</label><input type="text" id="editName" placeholder="তোমার নাম"></div>
+        <div class="form-group"><label>ইমেইল</label><input type="email" id="editEmail" placeholder="ইমেইল"></div>
+        <div class="form-group"><label>লক্ষ্য (ঘণ্টা/দিন)</label><input type="number" id="editGoal" placeholder="6" min="1"></div>
+        <div class="form-group"><label>গ্রুপ</label>
+          <select id="editGroup"><option value="">গ্রুপ নেই</option><option>Team Alpha</option><option>Team Beta</option><option>Team Gamma</option><option>Team Delta</option><option>Team Epsilon</option></select></div>
+      </div>
+      <button class="btn-primary" onclick="saveProfile()">সংরক্ষণ করো</button>
+    </div>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+// ══════════ STATE ══════════
+let state = {
+  user: JSON.parse(localStorage.getItem('tcm_user')||'null'),
+  sessions: JSON.parse(localStorage.getItem('tcm_sessions')||'[]'),
+  todos: JSON.parse(localStorage.getItem('tcm_todos')||'[]'),
+  savedQuizzes: JSON.parse(localStorage.getItem('tcm_quizzes')||'[]'),
+  examHistory: JSON.parse(localStorage.getItem('tcm_examhist')||'[]'),
+  profile: JSON.parse(localStorage.getItem('tcm_profile')||'{"name":"অতিথি","email":"","goal":6,"group":""}'),
+  screenTime: JSON.parse(localStorage.getItem('tcm_screentime')||'[]'),
+  tasks: JSON.parse(localStorage.getItem('tcm_tasks')||'[]'),
+};
+function save(k,v){localStorage.setItem('tcm_'+k,JSON.stringify(v));}
+
+// ══════════ NAV ══════════
+function showPage(id, linkEl) {
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  document.getElementById('page-'+id).classList.add('active');
+  document.querySelectorAll('.nav-links a').forEach(a=>a.classList.remove('active'));
+  if(linkEl) linkEl.classList.add('active');
+  window.scrollTo(0,0);
+  const renders = {
+    'self-tracker': renderTracker,
+    'reports': ()=>renderReport('weekly'),
+    'session-report': renderSessionReport,
+    'todo-report': ()=>{renderTodoReport();renderTodos();},
+    'leaderboard': ()=>renderLeaderboard('study'),
+    'group-leaderboard': renderGroupLb,
+    'screen-time': renderScreenTime,
+    'public-dashboard': renderPublicDashboard,
+    'task-report': renderTaskUserReport,
+    'task-dashboard': ()=>renderTaskDashboard('all'),
+    'quiz-creator': ()=>{renderQuizQuestions();renderSavedQuizzes();},
+    'quiz-leaderboard': ()=>renderQuizLb('all'),
+    'task-leaderboard': ()=>renderTaskLb('weekly'),
+    'profile': renderProfile,
+  };
+  if(renders[id]) renders[id]();
+}
+
+function toggleMobileMenu(){document.getElementById('mobileMenu').classList.toggle('open');}
+function toggleLogin(){document.getElementById('loginModal').classList.toggle('open');}
+function doLogin(){
+  const u=document.getElementById('loginUser').value.trim();
+  const p=document.getElementById('loginPass').value;
+  if(!u||!p){toast('ইউজারনেম ও পাসওয়ার্ড দিন');return;}
+  state.user={name:u,email:u};save('user',state.user);
+  state.profile.name=u;save('profile',state.profile);
+  document.getElementById('loginBtn').textContent=u.substring(0,8)+'..';
+  toggleLogin();toast('স্বাগতম, '+u+'! 🎉');
+}
+if(state.user) document.getElementById('loginBtn').textContent=state.user.name.substring(0,8)+'..';
+
+function toast(msg,dur=2800){
+  const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'),dur);
+}
+
+// ══════════ HELPERS ══════════
+const DAYS_BN = ['রবি','সোম','মঙ্গল','বুধ','বৃহ','শুক্র','শনি'];
+const COLORS = ['#f59e0b','#60a5fa','#10b981','#8b5cf6','#ef4444','#f97316','#06b6d4','#ec4899','#84cc16','#a78bfa'];
+const MEDAL = {0:'🥇',1:'🥈',2:'🥉'};
+
+function calcStreak(){
+  if(!state.sessions.length) return 0;
+  const dates=[...new Set(state.sessions.map(s=>s.date))].sort().reverse();
+  let streak=0;let d=new Date();
+  for(const date of dates){
+    const diff=Math.floor((d-new Date(date))/(86400000));
+    if(diff<=1){streak++;d=new Date(date);}else break;
+  }
+  return streak;
+}
+
+function getWeekDates(){
+  const dates=[];const today=new Date();
+  for(let i=6;i>=0;i--){const d=new Date(today);d.setDate(d.getDate()-i);dates.push(d.toISOString().split('T')[0]);}
+  return dates;
+}
+
+function renderWeekChart(containerId, dataMap){
+  const dates=getWeekDates();const max=Math.max(...Object.values(dataMap),1);
+  document.getElementById(containerId).innerHTML=dates.map(d=>{
+    const val=dataMap[d]||0;const pct=Math.max(4,Math.round((val/max)*100));
+    const dayIdx=new Date(d).getDay();
+    return `<div class="chart-bar-item"><div class="chart-bar" style="height:${pct}%;opacity:${val?1:0.2}" title="${val}분"></div><div class="chart-label">${DAYS_BN[dayIdx]}</div></div>`;
+  }).join('');
+}
+
+// ══════════ SELF TRACKER ══════════
+document.getElementById('sessionDate').value=new Date().toISOString().split('T')[0];
+
+function addSession(){
+  const sub=document.getElementById('subjectSelect').value;
+  const mins=parseInt(document.getElementById('sessionMins').value);
+  const date=document.getElementById('sessionDate').value;
+  const note=document.getElementById('sessionNote').value;
+  if(!mins||mins<1){toast('সময় দিন');return;}
+  if(!date){toast('তারিখ দিন');return;}
+  state.sessions.unshift({id:Date.now(),subject:sub,mins,date,note});
+  save('sessions',state.sessions);
+  document.getElementById('sessionMins').value='';
+  document.getElementById('sessionNote').value='';
+  document.getElementById('addSessionForm').style.display='none';
+  renderTracker();toast('সেশন যোগ হয়েছে ✓');
+}
+
+function deleteSession(id){
+  state.sessions=state.sessions.filter(s=>s.id!==id);
+  save('sessions',state.sessions);renderTracker();toast('মুছে গেছে');
+}
+
+function renderTracker(){
+  const today=new Date().toISOString().split('T')[0];
+  const weekAgo=new Date();weekAgo.setDate(weekAgo.getDate()-6);
+  let wMins=0,tMins=0;
+  const weekMap={};
+  state.sessions.forEach(s=>{
+    const d=new Date(s.date);
+    if(d>=weekAgo)wMins+=s.mins;
+    if(s.date===today)tMins+=s.mins;
+    weekMap[s.date]=(weekMap[s.date]||0)+s.mins;
+  });
+  document.getElementById('totalHours').textContent=(wMins/60).toFixed(1)+'h';
+  document.getElementById('totalSessions').textContent=state.sessions.length;
+  document.getElementById('avgSession').textContent=state.sessions.length?Math.round(state.sessions.reduce((a,s)=>a+s.mins,0)/state.sessions.length):0;
+  document.getElementById('todayHours').textContent=(tMins/60).toFixed(1)+'h';
+  document.getElementById('streakDays').textContent=calcStreak();
+  renderWeekChart('weekChart',weekMap);
+  const tbody=document.getElementById('sessionsBody');
+  if(!state.sessions.length){tbody.innerHTML='<tr><td colspan="5" style="text-align:center;color:var(--text3);padding:2rem">কোনো সেশন নেই।</td></tr>';return;}
+  tbody.innerHTML=state.sessions.map(s=>`<tr><td>${s.date}</td><td><span class="tag tag-blue">${s.subject}</span></td><td><span class="tag tag-green">${s.mins} মিনিট</span></td><td style="color:var(--text2)">${s.note||'—'}</td><td><button class="btn-icon" onclick="deleteSession(${s.id})">🗑️</button></td></tr>`).join('');
+}
+
+// ══════════ STUDY USER REPORT ══════════
+function switchReportTab(type, el){
+  document.querySelectorAll('#page-reports .tab-btn').forEach(b=>b.classList.remove('active'));
+  if(el) el.classList.add('active');
+  renderReport(type);
+}
+
+function renderReport(type){
+  const c=document.getElementById('reportContent');
+  if(type==='weekly'){
+    const dates=getWeekDates();
+    const rows=dates.map(d=>{
+      const daySessions=state.sessions.filter(s=>s.date===d);
+      const mins=daySessions.reduce((a,s)=>a+s.mins,0);
+      const dayIdx=new Date(d).getDay();
+      return `<tr><td>${DAYS_BN[dayIdx]} (${d})</td><td><span class="tag tag-green">${(mins/60).toFixed(1)}h</span></td><td>${daySessions.length}</td><td>${daySessions.map(s=>s.subject).join(', ')||'—'}</td></tr>`;
+    }).join('');
+    const total=dates.reduce((a,d)=>a+state.sessions.filter(s=>s.date===d).reduce((b,s)=>b+s.mins,0),0);
+    c.innerHTML=`<div class="card" style="margin-bottom:1rem"><div style="display:flex;gap:2rem;flex-wrap:wrap"><div><span style="font-size:2rem;font-family:'Bebas Neue',sans-serif;color:var(--accent)">${(total/60).toFixed(1)}h</span><div style="font-size:.8rem;color:var(--text3)">এই সপ্তাহ মোট</div></div></div></div><div class="card" style="padding:0;overflow:auto"><table class="data-table"><thead><tr><th>দিন</th><th>পড়ার সময়</th><th>সেশন</th><th>বিষয়সমূহ</th></tr></thead><tbody>${rows}</tbody></table></div>`;
+  } else if(type==='monthly'){
+    const now=new Date();
+    const monthSessions=state.sessions.filter(s=>{const d=new Date(s.date);return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear();});
+    const totalMins=monthSessions.reduce((a,s)=>a+s.mins,0);
+    const byWeek={};
+    monthSessions.forEach(s=>{const week=Math.ceil(new Date(s.date).getDate()/7);byWeek[week]=(byWeek[week]||0)+s.mins;});
+    const rows=Object.entries(byWeek).map(([w,m])=>`<tr><td>সপ্তাহ ${w}</td><td><span class="tag tag-green">${(m/60).toFixed(1)}h</span></td><td>${Math.round(m/7)} মিনিট/দিন</td></tr>`).join('');
+    c.innerHTML=`<div class="card" style="margin-bottom:1rem"><span style="font-size:2rem;font-family:'Bebas Neue',sans-serif;color:var(--accent)">${(totalMins/60).toFixed(1)}h</span><div style="font-size:.8rem;color:var(--text3)">এই মাস মোট</div></div><div class="card" style="padding:0;overflow:auto"><table class="data-table"><thead><tr><th>সপ্তাহ</th><th>মোট</th><th>গড়</th></tr></thead><tbody>${rows||'<tr><td colspan="3" style="text-align:center;color:var(--text3);padding:1.5rem">ডেটা নেই।</td></tr>'}</tbody></table></div>`;
+  } else {
+    const subMap={};
+    state.sessions.forEach(s=>{subMap[s.subject]=(subMap[s.subject]||0)+s.mins;});
+    const rows=Object.entries(subMap).sort((a,b)=>b[1]-a[1]).map(([sub,m])=>`<tr><td><span class="tag tag-blue">${sub}</span></td><td><span class="tag tag-green">${(m/60).toFixed(1)}h</span></td><td>${Math.round(m/(state.sessions.filter(s=>s.subject===sub).length||1))} মিনিট</td></tr>`).join('');
+    c.innerHTML=`<div class="card" style="padding:0;overflow:auto"><table class="data-table"><thead><tr><th>বিষয়</th><th>মোট সময়</th><th>গড় সেশন</th></tr></thead><tbody>${rows||'<tr><td colspan="3" style="text-align:center;color:var(--text3);padding:1.5rem">ডেটা নেই।</td></tr>'}</tbody></table></div>`;
+  }
+}
+
+// ══════════ SESSION REPORT ══════════
+function renderSessionReport(){
+  const subFilter=document.getElementById('srSubjectFilter').value;
+  const dateFilter=document.getElementById('srDateFilter').value;
+  let filtered=state.sessions;
+  if(subFilter) filtered=filtered.filter(s=>s.subject===subFilter);
+  if(dateFilter) filtered=filtered.filter(s=>s.date===dateFilter);
+  const totalMins=filtered.reduce((a,s)=>a+s.mins,0);
+  document.getElementById('sessionReportStats').innerHTML=`
+    <div class="stat-card"><div class="num">${filtered.length}</div><div class="lbl">সেশন সংখ্যা</div></div>
+    <div class="stat-card"><div class="num">${(totalMins/60).toFixed(1)}h</div><div class="lbl">মোট সময়</div></div>
+    <div class="stat-card"><div class="num">${filtered.length?Math.round(totalMins/filtered.length):0}</div><div class="lbl">গড় (মিনিট)</div></div>`;
+  const tbody=document.getElementById('sessionReportBody');
+  if(!filtered.length){tbody.innerHTML='<tr><td colspan="5" style="text-align:center;color:var(--text3);padding:2rem">কোনো ডেটা নেই।</td></tr>';return;}
+  tbody.innerHTML=filtered.map((s,i)=>`<tr><td>${i+1}</td><td>${s.date}</td><td><span class="tag tag-blue">${s.subject}</span></td><td><span class="tag tag-green">${s.mins} মিনিট</span></td><td style="color:var(--text2)">${s.note||'—'}</td></tr>`).join('');
+}
+
+// ══════════ TODO REPORT ══════════
+function renderTodoReport(){
+  const total=state.todos.length,done=state.todos.filter(t=>t.done).length,pending=total-done;
+  const rate=total?Math.round(done/total*100):0;
+  document.getElementById('trTotal').textContent=total;
+  document.getElementById('trDone').textContent=done;
+  document.getElementById('trPending').textContent=pending;
+  document.getElementById('trRate').textContent=rate+'%';
+  document.getElementById('trProgressBar').style.width=rate+'%';
+  const tbody=document.getElementById('todoReportBody');
+  if(!state.todos.length){tbody.innerHTML='<tr><td colspan="4" style="text-align:center;color:var(--text3);padding:1.5rem">কোনো টাস্ক নেই।</td></tr>';return;}
+  tbody.innerHTML=state.todos.map((t,i)=>`<tr><td>${i+1}</td><td>${t.text}</td><td><span class="tag ${t.done?'tag-green':'tag-amber'}">${t.done?'সম্পন্ন':'বাকি'}</span></td><td>${t.createdAt||'—'}</td></tr>`).join('');
+}
+
+function addTodo(){
+  const val=document.getElementById('todoInput').value.trim();
+  if(!val){toast('টাস্ক লিখুন');return;}
+  state.todos.unshift({id:Date.now(),text:val,done:false,createdAt:new Date().toISOString().split('T')[0]});
+  save('todos',state.todos);
+  document.getElementById('todoInput').value='';
+  renderTodos();renderTodoReport();
+}
+function toggleTodo(id){state.todos=state.todos.map(t=>t.id===id?{...t,done:!t.done}:t);save('todos',state.todos);renderTodos();renderTodoReport();}
+function deleteTodo(id){state.todos=state.todos.filter(t=>t.id!==id);save('todos',state.todos);renderTodos();renderTodoReport();}
+function clearDoneTodos(){state.todos=state.todos.filter(t=>!t.done);save('todos',state.todos);renderTodos();renderTodoReport();toast('সম্পন্ন মুছে গেছে');}
+function renderTodos(){
+  const list=document.getElementById('todoList');
+  const done=state.todos.filter(t=>t.done).length;
+  if(document.getElementById('todoStats')) document.getElementById('todoStats').textContent=`মোট: ${state.todos.length} | সম্পন্ন: ${done}`;
+  if(!state.todos.length){list.innerHTML='<div style="text-align:center;color:var(--text3);padding:1rem">কোনো টাস্ক নেই।</div>';return;}
+  list.innerHTML=state.todos.map(t=>`<div class="todo-item ${t.done?'done':''}"><input type="checkbox" class="todo-cb" ${t.done?'checked':''} onchange="toggleTodo(${t.id})"><span class="todo-text">${t.text}</span><button class="btn-icon" onclick="deleteTodo(${t.id})">✕</button></div>`).join('');
+}
+
+// ══════════ LEADERBOARD ══════════
+const FAKE_LB_STUDY=[
+  {name:'রাহেলা খানম',score:'42.5h',grade:'A+'},{name:'আরিফ হোসেন',score:'38.0h',grade:'A+'},
+  {name:'নাফিসা আক্তার',score:'35.5h',grade:'A'},{name:'সাকিব আল হাসান',score:'33.0h',grade:'A'},
+  {name:'মেহেদী হাসান',score:'30.5h',grade:'B+'},{name:'তানিয়া ইসলাম',score:'28.0h',grade:'B+'},
+  {name:'ফারহান আহমেদ',score:'25.5h',grade:'B'},{name:'সুমাইয়া বেগম',score:'22.0h',grade:'B'},
+  {name:'রকিব উদ্দিন',score:'19.5h',grade:'C+'},{name:'লামিয়া চৌধুরী',score:'16.0h',grade:'C'},
+];
+const FAKE_LB_EXAM=[
+  {name:'আরিফ হোসেন',score:'96%',grade:'A+'},{name:'নাফিসা আক্তার',score:'94%',grade:'A+'},
+  {name:'রাহেলা খানম',score:'92%',grade:'A+'},{name:'তানিয়া ইসলাম',score:'89%',grade:'A'},
+  {name:'সাকিব আল হাসান',score:'87%',grade:'A'},{name:'সুমাইয়া বেগম',score:'84%',grade:'A'},
+  {name:'ফারহান আহমেদ',score:'81%',grade:'B+'},{name:'মেহেদী হাসান',score:'78%',grade:'B+'},
+  {name:'লামিয়া চৌধুরী',score:'75%',grade:'B'},{name:'রকিব উদ্দিন',score:'70%',grade:'B'},
+];
+
+function switchLbTab(type,el){
+  document.querySelectorAll('#page-leaderboard .tab-btn').forEach(b=>b.classList.remove('active'));
+  if(el)el.classList.add('active');renderLeaderboard(type);
+}
+function renderLeaderboard(type){
+  const data=type==='study'?FAKE_LB_STUDY:FAKE_LB_EXAM;
+  document.getElementById('lbBody').innerHTML=data.map((item,i)=>`<tr><td class="${i<3?'rank-'+(i+1):''}">${MEDAL[i]||'#'+(i+1)}</td><td><span class="avatar" style="background:${COLORS[i]}">${item.name[0]}</span>${item.name}</td><td><strong>${item.score}</strong></td><td><span class="tag ${item.grade.startsWith('A')?'tag-green':'tag-blue'}">${item.grade}</span></td></tr>`).join('');
+}
+
+// ══════════ GROUP LEADERBOARD ══════════
+const FAKE_GROUPS=[
+  {name:'Team Alpha',members:['রাহেলা','আরিফ','নাফিসা'],hours:'124.5h',rank:1},
+  {name:'Team Beta',members:['সাকিব','মেহেদী'],hours:'98.0h',rank:2},
+  {name:'Team Gamma',members:['তানিয়া','ফারহান','সুমাইয়া'],hours:'87.5h',rank:3},
+  {name:'Team Delta',members:['রকিব','লামিয়া'],hours:'62.0h',rank:4},
+  {name:'Team Epsilon',members:['নাফিস','জান্নাত','রহিম'],hours:'41.5h',rank:5},
+];
+function renderGroupLb(){
+  document.getElementById('groupLbList').innerHTML=FAKE_GROUPS.map((g,i)=>`
+    <div class="group-card">
+      <div>
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:.3rem">
+          <span style="font-size:1.3rem">${MEDAL[i]||'#'+(i+1)}</span>
+          <span style="font-weight:700;font-size:1.05rem">${g.name}</span>
+          <span class="tag tag-blue">${g.members.length} সদস্য</span>
+        </div>
+        <div style="font-size:.82rem;color:var(--text3)">${g.members.join(' · ')}</div>
+      </div>
+      <div style="text-align:right">
+        <div style="font-family:'Bebas Neue',sans-serif;font-size:1.6rem;color:var(--accent)">${g.hours}</div>
+        <div style="font-size:.75rem;color:var(--text3)">এই সপ্তাহ</div>
+      </div>
+    </div>`).join('');
+}
+
+// ══════════ SCREEN TIME ══════════
+document.addEventListener('DOMContentLoaded',()=>{
+  if(document.getElementById('stDate')) document.getElementById('stDate').value=new Date().toISOString().split('T')[0];
+});
+
+function addScreenTime(){
+  const cat=document.getElementById('stCategory').value;
+  const mins=parseInt(document.getElementById('stMins').value);
+  const date=document.getElementById('stDate').value;
+  if(!mins||mins<1){toast('সময় দিন');return;}
+  state.screenTime.unshift({id:Date.now(),category:cat,mins,date});
+  save('screentime',state.screenTime);renderScreenTime();toast('লগ করা হয়েছে ✓');
+  document.getElementById('stMins').value='';
+}
+
+const FAKE_ST_LB=[
+  {name:'নাফিসা আক্তার',study:'6.2h',social:'0.5h',total:'6.7h'},
+  {name:'রাহেলা খানম',study:'5.8h',social:'0.8h',total:'6.6h'},
+  {name:'আরিফ হোসেন',study:'5.5h',social:'1.2h',total:'6.7h'},
+  {name:'তানিয়া ইসলাম',study:'5.0h',social:'1.5h',total:'6.5h'},
+  {name:'মেহেদী হাসান',study:'4.5h',social:'2.0h',total:'6.5h'},
+  {name:'সুমাইয়া বেগম',study:'4.0h',social:'2.5h',total:'6.5h'},
+  {name:'সাকিব আল হাসান',study:'3.8h',social:'3.0h',total:'6.8h'},
+  {name:'ফারহান আহমেদ',study:'3.5h',social:'3.5h',total:'7.0h'},
+  {name:'লামিয়া চৌধুরী',study:'3.0h',social:'4.0h',total:'7.0h'},
+  {name:'রকিব উদ্দিন',study:'2.5h',social:'5.0h',total:'7.5h'},
+];
+
+function renderScreenTime(){
+  const today=new Date().toISOString().split('T')[0];
+  const todayST=state.screenTime.filter(s=>s.date===today);
+  const catMap={};todayST.forEach(s=>{catMap[s.category]=(catMap[s.category]||0)+s.mins;});
+  const catColors={'পড়াশোনা':COLORS[2],'সোশ্যাল মিডিয়া':COLORS[4],'বিনোদন':COLORS[1],'গেম':COLORS[3],'অন্যান্য':COLORS[5]};
+  document.getElementById('myScreenTimeCats').innerHTML=Object.keys(catColors).map(cat=>`
+    <div class="screen-cat"><span>${cat}</span><span class="screen-cat-time" style="color:${catColors[cat]}">${Math.round((catMap[cat]||0)/60*10)/10}h</span></div>`).join('');
+  const weekMap={};getWeekDates().forEach(d=>{weekMap[d]=state.screenTime.filter(s=>s.date===d).reduce((a,s)=>a+s.mins,0);});
+  renderWeekChart('stWeekChart',weekMap);
+  document.getElementById('stLbBody').innerHTML=FAKE_ST_LB.map((item,i)=>`<tr><td class="${i<3?'rank-'+(i+1):''}">${MEDAL[i]||'#'+(i+1)}</td><td><span class="avatar" style="background:${COLORS[i]}">${item.name[0]}</span>${item.name}</td><td><span class="tag tag-green">${item.study}</span></td><td><span class="tag tag-amber">${item.social}</span></td><td>${item.total}</td></tr>`).join('');
+}
+
+// ══════════ PUBLIC DASHBOARD ══════════
+function renderPublicDashboard(){
+  const weekMap={'2026-05-19':180,'2026-05-20':210,'2026-05-21':160,'2026-05-22':290,'2026-05-23':250,'2026-05-24':320,'2026-05-25':180};
+  renderWeekChart('pubWeekChart',weekMap);
+  const subjects=[{s:'গণিত',h:42},{s:'পদার্থবিজ্ঞান',h:38},{s:'রসায়ন',h:35},{s:'ইংরেজি',h:28},{s:'ICT',h:20}];
+  const maxH=Math.max(...subjects.map(s=>s.h));
+  document.getElementById('pubSubjectChart').innerHTML=subjects.map(s=>`
+    <div style="display:flex;align-items:center;gap:.7rem;margin-bottom:.6rem">
+      <div style="font-size:.82rem;width:80px;color:var(--text2)">${s.s}</div>
+      <div style="flex:1;height:8px;background:var(--bg3);border-radius:4px;overflow:hidden"><div style="height:100%;width:${Math.round(s.h/maxH*100)}%;background:var(--accent);border-radius:4px"></div></div>
+      <div style="font-size:.82rem;color:var(--accent);width:30px">${s.h}h</div>
+    </div>`).join('');
+  const topStudents=[{name:'রাহেলা খানম',h:'8.5h'},{name:'আরিফ হোসেন',h:'7.8h'},{name:'নাফিসা আক্তার',h:'7.2h'},{name:'সাকিব আল',h:'6.9h'},{name:'তানিয়া ইসলাম',h:'6.5h'}];
+  document.getElementById('pubTopStudents').innerHTML=topStudents.map((s,i)=>`<div style="display:flex;align-items:center;justify-content:space-between;padding:.5rem 0;border-bottom:1px solid var(--border)"><div><span style="margin-right:8px">${MEDAL[i]||'#'+(i+1)}</span>${s.name}</div><span class="tag tag-green">${s.h}</span></div>`).join('');
+  document.getElementById('pubRealtime').innerHTML=`
+    <div style="display:flex;flex-direction:column;gap:.7rem">
+      <div style="display:flex;justify-content:space-between"><span style="color:var(--text2)">🟢 এখন পড়ছে</span><span class="tag tag-green">47 জন</span></div>
+      <div style="display:flex;justify-content:space-between"><span style="color:var(--text2)">📝 আজকের পরীক্ষা</span><span class="tag tag-blue">23 টি</span></div>
+      <div style="display:flex;justify-content:space-between"><span style="color:var(--text2)">✅ আজকের টাস্ক</span><span class="tag tag-amber">156 টি</span></div>
+      <div style="display:flex;justify-content:space-between"><span style="color:var(--text2)">⏱️ গড় সেশন</span><span style="color:var(--accent)">52 মিনিট</span></div>
+    </div>`;
+}
+
+// ══════════ TASK USER REPORT ══════════
+const FAKE_TASK_USERS=[
+  {name:'রাহেলা খানম',total:24,done:22,pending:2},{name:'আরিফ হোসেন',total:20,done:18,pending:2},
+  {name:'নাফিসা আক্তার',total:18,done:15,pending:3},{name:'সাকিব আল হাসান',total:16,done:12,pending:4},
+  {name:'মেহেদী হাসান',total:14,done:10,pending:4},{name:'তানিয়া ইসলাম',total:12,done:9,pending:3},
+];
+function renderTaskUserReport(){
+  const totalAll=FAKE_TASK_USERS.reduce((a,u)=>a+u.total,0);
+  const doneAll=FAKE_TASK_USERS.reduce((a,u)=>a+u.done,0);
+  document.getElementById('taskUserStats').innerHTML=`
+    <div class="stat-card"><div class="num">${FAKE_TASK_USERS.length}</div><div class="lbl">মোট ইউজার</div></div>
+    <div class="stat-card"><div class="num">${totalAll}</div><div class="lbl">মোট টাস্ক</div></div>
+    <div class="stat-card"><div class="num">${doneAll}</div><div class="lbl">সম্পন্ন</div></div>
+    <div class="stat-card"><div class="num">${Math.round(doneAll/totalAll*100)}%</div><div class="lbl">গড় হার</div></div>`;
+  document.getElementById('taskUserBody').innerHTML=FAKE_TASK_USERS.map(u=>{
+    const rate=Math.round(u.done/u.total*100);
+    return `<tr><td><span class="avatar" style="background:${COLORS[Math.floor(Math.random()*COLORS.length)]}">${u.name[0]}</span>${u.name}</td><td>${u.total}</td><td><span class="tag tag-green">${u.done}</span></td><td><span class="tag tag-amber">${u.pending}</span></td><td><div style="display:flex;align-items:center;gap:.5rem"><div style="flex:1;height:6px;background:var(--bg3);border-radius:3px;overflow:hidden;min-width:60px"><div style="height:100%;width:${rate}%;background:var(--green);border-radius:3px"></div></div><span style="font-size:.8rem;color:var(--green)">${rate}%</span></div></td></tr>`;
+  }).join('');
+}
+
+// ══════════ TASK DASHBOARD ══════════
+function addTask(){
+  const title=document.getElementById('taskTitle').value.trim();
+  if(!title){toast('টাস্কের নাম দিন');return;}
+  state.tasks.unshift({
+    id:Date.now(),title,
+    subject:document.getElementById('taskSubject').value,
+    priority:document.getElementById('taskPriority').value,
+    deadline:document.getElementById('taskDeadline').value,
+    desc:document.getElementById('taskDesc').value,
+    done:false,createdAt:new Date().toISOString().split('T')[0]
+  });
+  save('tasks',state.tasks);
+  document.getElementById('addTaskModal').classList.remove('open');
+  document.getElementById('taskTitle').value='';document.getElementById('taskDesc').value='';
+  renderTaskDashboard('all');toast('টাস্ক যোগ হয়েছে ✓');
+}
+
+function toggleTask(id){state.tasks=state.tasks.map(t=>t.id===id?{...t,done:!t.done}:t);save('tasks',state.tasks);renderTaskDashboard('all');}
+function deleteTask(id){state.tasks=state.tasks.filter(t=>t.id!==id);save('tasks',state.tasks);renderTaskDashboard('all');toast('মুছে গেছে');}
+
+function switchTaskTab(type,el){
+  document.querySelectorAll('#page-task-dashboard .tab-btn').forEach(b=>b.classList.remove('active'));
+  if(el)el.classList.add('active');renderTaskDashboard(type);
+}
+
+const PRIORITY_LABEL={'high':'🔴 জরুরি','medium':'🟡 মাঝারি','low':'🟢 কম'};
+const PRIORITY_TAG={'high':'tag-red','medium':'tag-amber','low':'tag-green'};
+
+function renderTaskDashboard(filter){
+  let tasks=state.tasks;
+  if(filter==='pending') tasks=tasks.filter(t=>!t.done);
+  else if(filter==='done') tasks=tasks.filter(t=>t.done);
+  else if(filter==='high') tasks=tasks.filter(t=>t.priority==='high');
+  const total=state.tasks.length,pending=state.tasks.filter(t=>!t.done).length,done=state.tasks.filter(t=>t.done).length,high=state.tasks.filter(t=>t.priority==='high').length;
+  document.getElementById('tdTotal').textContent=total;
+  document.getElementById('tdPending').textContent=pending;
+  document.getElementById('tdDone').textContent=done;
+  document.getElementById('tdHigh').textContent=high;
+  const c=document.getElementById('taskDashboardList');
+  if(!tasks.length){c.innerHTML='<div style="text-align:center;color:var(--text3);padding:2rem">কোনো টাস্ক নেই।</div>';return;}
+  c.innerHTML=tasks.map(t=>`
+    <div class="group-card" style="${t.done?'opacity:.6':''}">
+      <div style="flex:1">
+        <div style="display:flex;align-items:center;gap:8px;margin-bottom:.4rem">
+          <input type="checkbox" ${t.done?'checked':''} onchange="toggleTask(${t.id})" style="accent-color:var(--green);width:16px;height:16px;cursor:pointer">
+          <span style="font-weight:700;${t.done?'text-decoration:line-through;color:var(--text3)':''}">${t.title}</span>
+          <span class="tag ${PRIORITY_TAG[t.priority]}">${PRIORITY_LABEL[t.priority]}</span>
+          <span class="tag tag-blue">${t.subject}</span>
+        </div>
+        ${t.desc?`<div style="font-size:.82rem;color:var(--text3);margin-left:24px">${t.desc}</div>`:''}
+        ${t.deadline?`<div style="font-size:.78rem;color:var(--text3);margin-left:24px;margin-top:.3rem">⏰ সময়সীমা: ${t.deadline}</div>`:''}
+      </div>
+      <button class="btn-icon" onclick="deleteTask(${t.id})">🗑️</button>
+    </div>`).join('');
+}
+
+// ══════════ QUIZ CREATOR ══════════
+let quizQuestions=[];
+function addQuizQuestion(){quizQuestions.push({q:'',opts:['','','',''],ans:0});renderQuizQuestions();}
+function removeQuizQuestion(i){quizQuestions.splice(i,1);renderQuizQuestions();}
+function setCorrect(qi,oi){quizQuestions[qi].ans=oi;renderQuizQuestions();}
+function renderQuizQuestions(){
+  const c=document.getElementById('quizQuestionsContainer');
+  if(!quizQuestions.length){c.innerHTML='<p style="color:var(--text3);text-align:center;padding:1rem">নিচের বোতাম দিয়ে প্রশ্ন যোগ করো।</p>';return;}
+  c.innerHTML=quizQuestions.map((item,i)=>`
+    <div class="question-item">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:.8rem">
+        <span style="font-size:.78rem;color:var(--text3);text-transform:uppercase;letter-spacing:.8px">প্রশ্ন ${i+1}</span>
+        <button class="btn-icon" onclick="removeQuizQuestion(${i})">🗑️</button>
+      </div>
+      <div class="form-group" style="margin:0 0 .7rem"><input type="text" placeholder="প্রশ্ন লিখুন..." value="${item.q}" oninput="quizQuestions[${i}].q=this.value"></div>
+      <div class="options-grid">${item.opts.map((opt,j)=>`<div class="option-input-wrap"><input type="text" placeholder="বিকল্প ${String.fromCharCode(65+j)}" value="${opt}" oninput="quizQuestions[${i}].opts[${j}]=this.value"><span class="correct-mark ${item.ans===j?'active':''}" onclick="setCorrect(${i},${j})">✓</span></div>`).join('')}</div>
+    </div>`).join('');
+}
+function saveQuiz(){
+  const title=document.getElementById('quizTitle').value.trim();
+  const subject=document.getElementById('quizSubject').value;
+  if(!title){toast('কুইজের নাম দিন');return;}
+  const validQs=quizQuestions.filter(q=>q.q.trim());
+  if(!validQs.length){toast('অন্তত একটি প্রশ্ন যোগ করুন');return;}
+  state.savedQuizzes.unshift({id:Date.now(),title,subject,questions:validQs,date:new Date().toISOString().split('T')[0]});
+  save('quizzes',state.savedQuizzes);quizQuestions=[];renderQuizQuestions();renderSavedQuizzes();
+  document.getElementById('quizTitle').value='';toast('কুইজ সংরক্ষিত ✓');
+}
+function deleteQuiz(id){state.savedQuizzes=state.savedQuizzes.filter(q=>q.id!==id);save('quizzes',state.savedQuizzes);renderSavedQuizzes();toast('মুছে গেছে');}
+function renderSavedQuizzes(){
+  const c=document.getElementById('savedQuizzesList');
+  if(!state.savedQuizzes.length){c.innerHTML='<p style="color:var(--text3)">কোনো সংরক্ষিত কুইজ নেই।</p>';return;}
+  c.innerHTML=state.savedQuizzes.map(qz=>`<div class="card" style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.5rem;margin-bottom:.7rem"><div><div style="font-weight:700">${qz.title}</div><div style="font-size:.82rem;color:var(--text3)">${qz.subject} · ${qz.questions.length} প্রশ্ন · ${qz.date}</div></div><div style="display:flex;gap:.5rem"><button class="btn-icon" onclick="deleteQuiz(${qz.id})">🗑️</button></div></div>`).join('');
+}
+
+// ══════════ QUIZ LEADERBOARD ══════════
+const FAKE_QUIZ_LB=[
+  {name:'আরিফ হোসেন',quiz:'গণিত সেট ১',score:'100%',time:'6:20'},
+  {name:'নাফিসা আক্তার',quiz:'পদার্থবিজ্ঞান',score:'95%',time:'7:45'},
+  {name:'রাহেলা খানম',quiz:'রসায়ন',score:'90%',time:'8:10'},
+  {name:'তানিয়া ইসলাম',quiz:'ইংরেজি গ্রামার',score:'90%',time:'9:00'},
+  {name:'সাকিব আল হাসান',quiz:'সাধারণ জ্ঞান',score:'85%',time:'7:30'},
+  {name:'মেহেদী হাসান',quiz:'গণিত সেট ২',score:'80%',time:'11:20'},
+  {name:'সুমাইয়া বেগম',quiz:'ICT',score:'80%',time:'12:00'},
+  {name:'ফারহান আহমেদ',quiz:'পদার্থবিজ্ঞান',score:'75%',time:'10:30'},
+];
+function switchQuizLbTab(type,el){
+  document.querySelectorAll('#page-quiz-leaderboard .tab-btn').forEach(b=>b.classList.remove('active'));
+  if(el)el.classList.add('active');renderQuizLb(type);
+}
+function renderQuizLb(type){
+  const data=FAKE_QUIZ_LB.slice();
+  document.getElementById('quizLbBody').innerHTML=data.map((item,i)=>`<tr><td class="${i<3?'rank-'+(i+1):''}">${MEDAL[i]||'#'+(i+1)}</td><td><span class="avatar" style="background:${COLORS[i]}">${item.name[0]}</span>${item.name}</td><td style="color:var(--text2)">${item.quiz}</td><td><span class="tag ${parseInt(item.score)>=90?'tag-green':parseInt(item.score)>=75?'tag-amber':'tag-blue'}">${item.score}</span></td><td style="font-family:'Space Mono',monospace;font-size:.82rem">${item.time}</td></tr>`).join('');
+}
+
+// ══════════ TASK LEADERBOARD ══════════
+const FAKE_TASK_LB_W=[
+  {name:'রাহেলা খানম',done:22,total:24,rate:92},{name:'আরিফ হোসেন',done:20,total:22,rate:91},
+  {name:'নাফিসা আক্তার',done:18,total:20,rate:90},{name:'তানিয়া ইসলাম',done:15,total:18,rate:83},
+  {name:'সাকিব আল হাসান',done:14,total:17,rate:82},{name:'মেহেদী হাসান',done:12,total:15,rate:80},
+  {name:'সুমাইয়া বেগম',done:10,total:13,rate:77},{name:'ফারহান আহমেদ',done:9,total:12,rate:75},
+];
+function switchTaskLbTab(type,el){
+  document.querySelectorAll('#page-task-leaderboard .tab-btn').forEach(b=>b.classList.remove('active'));
+  if(el)el.classList.add('active');renderTaskLb(type);
+}
+function renderTaskLb(type){
+  document.getElementById('taskLbBody').innerHTML=FAKE_TASK_LB_W.map((item,i)=>`<tr><td class="${i<3?'rank-'+(i+1):''}">${MEDAL[i]||'#'+(i+1)}</td><td><span class="avatar" style="background:${COLORS[i]}">${item.name[0]}</span>${item.name}</td><td><span class="tag tag-green">${item.done}</span></td><td>${item.total}</td><td><span class="tag ${item.rate>=90?'tag-green':item.rate>=80?'tag-amber':'tag-blue'}">${item.rate}%</span></td></tr>`).join('');
+}
+
+// ══════════ PROFILE ══════════
+function renderProfile(){
+  const p=state.profile;
+  document.getElementById('profileName').textContent=p.name||'অতিথি';
+  document.getElementById('profileEmail').textContent=p.email||'ইমেইল দেওয়া হয়নি';
+  document.getElementById('profileAvatarBig').textContent=(p.name||'অ')[0];
+  document.getElementById('editName').value=p.name||'';
+  document.getElementById('editEmail').value=p.email||'';
+  document.getElementById('editGoal').value=p.goal||6;
+  if(document.getElementById('editGroup')) document.getElementById('editGroup').value=p.group||'';
+  const totalMins=state.sessions.reduce((a,s)=>a+s.mins,0);
+  document.getElementById('pTotalHours').textContent=(totalMins/60).toFixed(1)+'h';
+  document.getElementById('pExamsTaken').textContent=state.examHistory.length;
+  const avgScore=state.examHistory.length?Math.round(state.examHistory.reduce((a,e)=>a+e.score,0)/state.examHistory.length):0;
+  document.getElementById('pAvgScore').textContent=avgScore+'%';
+  document.getElementById('pStreak').textContent=calcStreak();
+  document.getElementById('pTasksDone').textContent=state.tasks.filter(t=>t.done).length;
+  document.getElementById('pQuizDone').textContent=state.savedQuizzes.length;
+}
+function saveProfile(){
+  state.profile.name=document.getElementById('editName').value.trim()||'অতিথি';
+  state.profile.email=document.getElementById('editEmail').value.trim();
+  state.profile.goal=parseInt(document.getElementById('editGoal').value)||6;
+  state.profile.group=document.getElementById('editGroup').value;
+  save('profile',state.profile);renderProfile();toast('প্রোফাইল সংরক্ষিত ✓');
+}
+
+// ══════════ INIT ══════════
+document.getElementById('sessionDate').value=new Date().toISOString().split('T')[0];
+document.getElementById('stDate') && (document.getElementById('stDate').value=new Date().toISOString().split('T')[0]);
+renderQuizQuestions();
+addQuizQuestion();
+</script>
+</body>
+</html>
